@@ -1,2 +1,31 @@
 # Weekly-Tech-Download
-Highlights sifted through a selection of AI and Tech newsletters focused on what matters to me.
+
+Highlights sifted through a selection of AI and tech newsletters, focused on what matters to me.
+
+Each week a scheduled job reads the newsletters, keeps what is useful, and produces a public edition for the AI Tech Council meeting on Friday.
+
+## Layout
+
+```
+prompt.md                      the job prompt (redacted: no personal context, label IDs or sender aliases)
+<year>/
+  W<week>-<friday-date>/
+    gazette.html               the public edition, "The AI Tech Council Gazette"
+    podcast-transcript.txt     plain-prose version written for two podcast hosts
+```
+
+Example: `2026/W49-2026-12-04/` holds the run for Friday, December 4, 2026 (ISO week 49).
+
+## Weekly flow
+
+1. Gather the last 8 days of issues from four newsletters (The Neuron, The Code, Ruben Hassid, AI Hero).
+2. Read every thread in full, keep the useful items, drop sales and hype, and check time-sensitive claims against primary sources.
+3. Deliver a private edition in chat (not stored here, it carries personal framing).
+4. Build the public gazette and the podcast transcript, and save them in the week's folder.
+5. Load the transcript into a NotebookLM notebook (needs the NotebookLM connector or the `nlm` CLI signed in).
+6. Label and archive the threads that were read.
+
+## Notes
+
+- Everything here is written in my own words with credit and links to public sources. No newsletter email bodies, Gmail links or sender aliases belong in this repo.
+- To run the job, copy `prompt.md` and fill in the `<PLACEHOLDERS>` locally.

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Tech Council Gazette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: broadsheet. Masthead, rule, three-column body, boxed "Hype" and "Try this" inserts. */
+:root{
+  --paper:#eceff1;
+  --ink:#12171c;
+  --muted:#4a5560;
+  --rule:#12171c;
+  --accent:#8c1c13;
+  --tint:#dde2e6;
+  --display:"Libre Caslon Text",Georgia,"Times New Roman",serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mast:"UnifrakturCook","Libre Caslon Text",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#15191d;--ink:#e6e9ec;--muted:#a3adb7;--rule:#cfd5da;--accent:#ee7b6c;--tint:#1f252b;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15191d;--ink:#e6e9ec;--muted:#a3adb7;--rule:#cfd5da;--accent:#ee7b6c;--tint:#1f252b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5}
+.sheet{max-width:1760px;margin:0 auto;padding:28px 40px 56px}
+a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.mast{text-align:center;border-bottom:4px double var(--rule);padding-bottom:14px}
+.mast h1{font-family:var(--mast);font-weight:700;font-size:clamp(46px,8vw,118px);line-height:1;margin:6px 0 4px;letter-spacing:.01em}
+.ears{display:flex;justify-content:space-between;gap:24px;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 0;margin-top:10px}
+.ears span{flex:1}
+.ears span:nth-child(2){text-align:center}
+.ears span:last-child{text-align:right}
+
+.sec{margin-top:30px}
+.sec>h2{font-family:var(--display);font-weight:700;font-size:1.05rem;text-transform:uppercase;letter-spacing:.16em;border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 0;margin:0 0 18px;display:flex;justify-content:space-between;gap:16px}
+.sec>h2 small{font-family:var(--mono);font-weight:500;font-size:.62rem;letter-spacing:.06em;color:var(--muted);align-self:center;text-transform:none}
+
+.lead{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px}
+.lead article{padding:0 0 4px}
+.lead article+article{border-left:1px solid var(--rule);padding-left:36px}
+.lead h3{font-family:var(--display);font-size:1.7rem;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lead p{margin:0 0 .6em}
+.kick{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+
+.cols{column-count:3;column-gap:40px;column-rule:1px solid var(--rule)}
+.cols h3{font-family:var(--display);font-size:.95rem;text-transform:uppercase;letter-spacing:.12em;margin:0 0 8px;break-after:avoid;border-bottom:1px solid var(--rule);padding-bottom:4px}
+.cols section{break-inside:avoid-column;margin:0 0 22px}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{margin:0 0 .75em;padding-left:0;font-size:.93rem;line-height:1.45;break-inside:avoid}
+.cols li b{font-family:var(--display);font-weight:700}
+.src{font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.rx{display:block;margin:.4em 0 0;padding:8px 10px;background:var(--tint);border-left:3px solid var(--accent);font-style:italic;font-size:.86rem;line-height:1.4}
+
+.inserts{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.box{border:2px solid var(--rule);padding:16px 20px;background:var(--tint)}
+.box h3{font-family:var(--display);margin:0 0 8px;font-size:1.25rem}
+.box ul{margin:0;padding-left:1.1em}
+.box li{margin:0 0 .5em;font-size:.93rem}
+
+.foot{margin-top:34px;border-top:4px double var(--rule);padding-top:14px;font-size:.8rem;color:var(--muted)}
+.foot ul{columns:2;column-gap:40px;margin:8px 0;padding-left:1.1em}
+.foot li{margin:0 0 .3em;break-inside:avoid}
+
+@media (max-width:1100px){.lead{grid-template-columns:1fr}.lead article+article{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:16px;margin-top:16px}.cols{column-count:2}.inserts{grid-template-columns:1fr}}
+@media (max-width:700px){html{font-size:17px}.sheet{padding:16px}.cols{column-count:1;column-rule:0}.ears{flex-direction:column;gap:2px}.ears span,.ears span:nth-child(2),.ears span:last-child{text-align:center}.foot ul{columns:1}}
+@media print{
+  :root{--paper:#fff;--ink:#000;--muted:#333;--rule:#000;--accent:#000;--tint:#fff}
+  html{font-size:11pt}.sheet{padding:0;max-width:none}a{text-decoration:none}
+  .sec{break-inside:auto}.box{border-width:1px}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="mast">
+  <div class="ears"><span>Vol. 1 &middot; Weekly digest</span><span>Friday, December 4, 2026</span><span>Compiled from four AI newsletters</span></div>
+  <h1>The AI Tech Council Gazette</h1>
+</header>
+
+<section class="sec" aria-labelledby="mattered">
+  <h2 id="mattered">What actually mattered <small>three items</small></h2>
+  <div class="lead">
+    <article>
+      <span class="kick">Agents &middot; Finish lines</span>
+      <h3>Tell the agent what &ldquo;done&rdquo; looks like, and what is the only reason to stop</h3>
+      <p>Ruben Hassid&rsquo;s recent posts keep returning to one habit: write the finish line as something you can count or run, such as a row total, five sampled rows with their source links, or a test command that must pass, and name the single condition under which the agent should interrupt you.</p>
+      <p>Claude Code now has a built-in <code>/goal</code> command for this. Its documentation adds a useful caveat: the checker only sees what the agent shows in the conversation, so ask the agent to print its evidence. The Code&rsquo;s weekend issue makes the same point for swarm runs: pair the task with the command that proves it worked, and forbid pushing or merging.</p>
+      <p><a href="https://ruben.substack.com/p/quit-claude-chat">Ruben Hassid</a> &middot; <a href="https://code.claude.com/docs/en/goal">Claude Code docs</a> &middot; <a href="https://antigravity.google/docs/swarm/">Antigravity swarm docs</a></p>
+    </article>
+    <article>
+      <span class="kick">Review &middot; Blast radius</span>
+      <h3>Review depth should follow risk, and a second model should do some of the reviewing</h3>
+      <p>Thomas Dohmke, the former GitHub chief executive, argues that a documentation tweak can pass with a light look while a production schema change still needs a person reading the plan. The Neuron paired that with advice to check what an agent&rsquo;s pull request touches beyond the new code.</p>
+      <p>The Code described a loop where a different model reviews read-only and the builder fixes what it finds, and AI Hero&rsquo;s interview with Armin Ronacher and Mario Zechner adds a caution: a pile of agent-written tests proves little if the agent measured the wrong thing.</p>
+      <p><a href="https://youtu.be/plicnPzBKtQ">Dohmke podcast</a> via The Neuron &middot; <a href="https://www.youtube.com/watch?v=NYP9aSuQ9sI&amp;t=193s">Cross-model review demo</a> via The Code</p>
+    </article>
+    <article>
+      <span class="kick">Platform &middot; Public beta</span>
+      <h3>MCP servers can now ship their own instructions to Claude</h3>
+      <p>On November 24 Anthropic opened a public beta that lets a connected app deliver its own how-to guidance alongside its tools, so nobody installs a separate skill. Coverage says it is on by default for Pro, Max and Ultra plans, while Team administrators must switch it on first.</p>
+      <p>The same coverage flags the obvious risk: instructions arriving from a server are one more path for prompt injection, so connect only servers you would trust with tool access anyway. Anthropic&rsquo;s own announcement was not retrievable at press time, so confirm plan details there.</p>
+      <p><a href="https://claude.com/blog/extending-claude-capabilities-with-skills-mcp-servers">Anthropic blog</a> &middot; reported by The Neuron</p>
+    </article>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hype">
+  <h2 id="hype">Hype and a Friday experiment</h2>
+  <div class="inserts">
+    <div class="box">
+      <h3>What was oversold</h3>
+      <ul>
+        <li><b>Gemini 4 Neon as the new default for top developers.</b> The model and its Antigravity rollout are real and documented by <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google</a>, but The Code&rsquo;s claims of beating a rival on an unnamed benchmark at a third less cost, and of ten hours replacing ten days, rest on single anecdotes.</li>
+        <li><b>OpenAI&rsquo;s matrix-multiplication result.</b> The Neuron reported it as a 111-page preprint with no named expert review yet, and a formal check that covers only one case. Treat it as a claim until reviewers weigh in.</li>
+        <li><b>&ldquo;Up to 1,000 Claudes per run.&rdquo;</b> Ruben Hassid himself admits his &ldquo;ultracode&rdquo; trick burns plan quota, and the keyword is unverified.</li>
+        <li><b>Security statistics from a vendor.</b> The &ldquo;3 to 4 times the commits, ten times the findings&rdquo; figures come from a security company&rsquo;s own study.</li>
+        <li><b>Gadgets and guarantees.</b> A lip-reading headphone with a 2027 ship date and a code-review product backed by an insurance headline are marketing, not evidence.</li>
+        <li><b>&ldquo;Claude and ChatGPT are basically the same.&rdquo;</b> Ruben Hassid&rsquo;s own post argues both sides of this within a few paragraphs.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Worth 20 minutes this weekend</h3>
+      <p style="margin:0 0 .6em">Pick one small, repeatable job you currently supervise by hand. Rewrite it with a countable finish line and a single stop condition, then run it under <code>/goal</code> in a scratch directory.</p>
+      <ul>
+        <li>Define done as a command that exits cleanly plus a count, for example &ldquo;all tests pass and the summary lists 10 items.&rdquo;</li>
+        <li>Add one stop rule: &ldquo;Ask me only if a number does not match.&rdquo;</li>
+        <li>Require the agent to print the evidence, because the checker reads the conversation, not your files.</li>
+        <li>Add &ldquo;do not push or merge.&rdquo;</li>
+      </ul>
+      <p style="margin:.6em 0 0">Compare against how long you normally spend babysitting the same job. Sources: <a href="https://ruben.substack.com/p/stay-on-chatgpt">Ruben Hassid</a>, <a href="https://code.claude.com/docs/en/goal">Claude Code docs</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="keep">
+  <h2 id="keep">Everything else worth keeping <small>prompts, techniques, knowledge</small></h2>
+  <div class="cols">
+    <section>
+      <h3>Prompts</h3>
+      <ul>
+        <li><b>Regression check after an AI revision.</b> Write a must-keep list, save the original, request one change, then ask for a comparison of old and new that says what changed, what vanished and which must-keep items now fail, quoting passages. <span class="rx">Compare the original and revised versions against my must-keep list. Say what changed, what disappeared, and which items are no longer satisfied. Quote each passage and flag anything you cannot verify.</span> <span class="src"><a href="https://www.together.ai/blog/distilling-kimi-into-qwen">The Neuron</a></span></li>
+        <li><b>Privacy-policy audit.</b> Paste a vendor policy and ask three questions, each answered with an exact quote or &ldquo;not stated.&rdquo; <span class="rx">Who can access my content and keys? How long is it kept? Can it be used to train models? Quote the supporting sentence for each, and write &ldquo;not stated&rdquo; instead of guessing.</span> <span class="src">The Neuron</span></li>
+        <li><b>Read-only second opinion.</b> <span class="rx">Review the codebase and give me your findings. Do not edit any files.</span> Feed the findings to the builder, repeat a few rounds. <span class="src"><a href="https://www.youtube.com/watch?v=NYP9aSuQ9sI&amp;t=193s">The Code</a></span></li>
+        <li><b>Render-and-inspect.</b> Give a reference image and require the agent to render its result and look at the screenshot before saying it is finished, with a limit on which files it may touch. <span class="src"><a href="https://www.youtube.com/watch?v=HnUtw3IWT3k&amp;t=1415s">The Code</a></span></li>
+        <li><b>Decision-first answers.</b> Do the full job, draw a line, then end with a ten-second bottom line: a heading, one visual or table, at most three judgment calls the reader may change, anything that failed, and a closing &ldquo;Your call / My pick / Or&rdquo; trio. <span class="src"><a href="https://ruben.substack.com/p/tldr">Ruben Hassid</a></span></li>
+        <li><b>Goal, context, questions.</b> State the goal and what it is for, describe the context and what good looks like, then ask the assistant to interview you with its question tool before starting. <span class="src"><a href="https://ruben.substack.com/p/stay-on-chatgpt">Ruben Hassid</a></span></li>
+        <li><b>Argue against me.</b> Share a one-line opinion plus raw material and ask for the three strongest counter-arguments, each tied to a line in the material. Avoid ending prompts with &ldquo;right?&rdquo; <span class="src"><a href="https://ruben.substack.com/p/stay-on-chatgpt">Ruben Hassid</a></span></li>
+        <li><b>Interview with options.</b> Ask for four-option questions (safe, neutral, ambitious, wild) with the recommended pick first. <span class="src"><a href="https://ruben.substack.com/p/quit-claude-chat">Ruben Hassid</a></span></li>
+        <li><b>Handoff and grill-me.</b> End a long session by asking for a handoff note of decisions, done, left and key files; start a project by asking to be questioned until a plan could be written without you. <span class="src"><a href="https://ruben.substack.com/p/quit-claude-chat">Ruben Hassid</a></span></li>
+        <li><b>Self-QA loop.</b> Ask the agent to act as a QA team: write about thirty test cases, run them all, fix failures, rerun until green, and show a results table. <span class="src"><a href="https://ruben.substack.com/p/quit-claude-chat">Ruben Hassid</a></span></li>
+        <li><b>Weekly inbox sort.</b> Group the week&rsquo;s mail into needs-reply-today, can-wait and ignorable, with no commentary and replies saved as drafts. <span class="src"><a href="https://ruben.substack.com/p/stay-on-chatgpt">Ruben Hassid</a></span></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Techniques</h3>
+      <ul>
+        <li><b>Falsifiable-hypothesis optimization.</b> Fix the benchmark, metric, correctness checks and budget first; then loop: predict, change one thing, check correctness, measure, keep only what is faster and still right. The Heidelberg group behind it reports large speedups on their own projects, which are unreplicated. <span class="src"><a href="https://chszlab.github.io/AgenticAlgorithmEngineering/">The Neuron</a></span></li>
+        <li><b>Put policies before code.</b> Hand the agent your security and runtime rules up front instead of asking it to &ldquo;add payments&rdquo; and hoping. <span class="src"><a href="https://apiiro.com/blog/introducing-apiiro-guardian-agent/">The Neuron</a></span></li>
+        <li><b>Scope long runs by milestone.</b> An open-ended &ldquo;come back when it is all done&rdquo; can yield hours on a side project and no finished milestones. <span class="src"><a href="https://youtu.be/plicnPzBKtQ">The Neuron</a></span></li>
+        <li><b>Keep session logs with commits.</b> Tying the agent&rsquo;s transcript to the change answers &ldquo;why did it do that?&rdquo; later, and inspect diffs for stray artifacts. <span class="src"><a href="https://entire.io/blog/hello-entire-world">The Neuron</a></span></li>
+        <li><b>Gateway for paid tool calls.</b> DoorDash put web search behind one shared MCP gateway with exact and semantic caches and provider fallback, reporting cost falling from $7.90 to $0.11 per thousand queries. Figures are the company&rsquo;s own. <span class="src"><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">The Code</a></span></li>
+        <li><b>Safer autonomous setups.</b> A video covers an indexed instructions file, guard hooks and Git worktrees; another covers risk-based merge gates and separate bot accounts. <span class="src"><a href="https://www.youtube.com/watch?v=go8vN83DwHc">The Code</a> &middot; <a href="https://www.youtube.com/watch?v=tPkrKJ923aU">The Code</a></span></li>
+        <li><b>Swarms need an exit check.</b> Land each worker&rsquo;s changes before deleting the worker, and expect quota to drain faster. <span class="src"><a href="https://antigravity.google/docs/swarm/">The Code</a></span></li>
+        <li><b>Maker and checker.</b> Have a second agent compare every extracted row to its source document. <span class="src"><a href="https://ruben.substack.com/p/quit-claude-chat">Ruben Hassid</a></span></li>
+        <li><b>Turn corrections into rules.</b> When you fix an output, ask the assistant to write the fix as a standing rule in your config rather than trusting it to judge itself. <span class="src"><a href="https://ruben.substack.com/p/stay-on-chatgpt">Ruben Hassid</a></span></li>
+        <li><b>Skills for fixed jobs, not creative ones.</b> Every loaded skill narrows exploration, so keep them for repeatable work. <span class="src"><a href="https://ruben.substack.com/p/stay-on-chatgpt">Ruben Hassid</a></span></li>
+        <li><b>Side chats and local schedules.</b> Ruben Hassid describes a side-chat command for questions mid-run and scheduled tasks that can run on your own machine; confirm both in current docs. <span class="src"><a href="https://ruben.substack.com/p/quit-claude-chat">Ruben Hassid</a></span></li>
+        <li><b>Turn off training on chats.</b> In ChatGPT: Settings, Data controls, switch off model improvement; it affects new chats only. <span class="src"><a href="https://help.openai.com/en/articles/7730893-data-controls-faq">The Neuron</a></span></li>
+        <li><b>Do not ask for brevity.</b> Limiting length can hurt reasoning; let the model work long and compress only the final decision block. <span class="src"><a href="https://ruben.substack.com/p/tldr">Ruben Hassid</a></span></li>
+        <li><b>Read the diffs that touch core code.</b> Zechner still reads changes to his project&rsquo;s core after a year of agent fixes, and Ronacher aims for quality over features. <span class="src">AI Hero</span></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Knowledge</h3>
+      <ul>
+        <li><b>Agents struggle with ambiguity.</b> Hand them work with a clear pass or fail check; keep open design questions. <span class="src">AI Hero</span></li>
+        <li><b>&ldquo;Encrypted&rdquo; is not &ldquo;private.&rdquo;</b> An encrypted-model preview used one shared demo key for everyone; ask who holds keys, how long data stays and whether it trains models. <span class="src"><a href="https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/">The Neuron</a></span></li>
+        <li><b>Pacing the frontier.</b> The Neuron reports Anthropic proposed pausing training and waiting two weeks before using a new frontier model to build the next. Primary text of the second essay was not retrievable; see <a href="https://darioamodei.com/post/we-must-pace-the-frontier">Dario Amodei&rsquo;s site</a>. <span class="src">The Neuron</span></li>
+        <li><b>Licenses are not adoption.</b> Benedict Evans argues change comes when systems are rebuilt around the tool; his usage figures are quoted secondhand. <span class="src"><a href="https://www.i-scoop.eu/benedict-evans-ai-questions/">The Neuron</a></span></li>
+        <li><b>Three capability jumps.</b> Simon Willison&rsquo;s keynote dates reliable coding agents, persistent problem-solving and 3D design as separate steps. <span class="src"><a href="https://simonwillison.net/2026/Nov/24/llm-inflection-points/">The Neuron</a></span></li>
+        <li><b>Search for agents.</b> Cloudflare added a toggle that makes a site queryable by agents and returns Markdown (beta), plus free-tier email sending from Workers. <span class="src"><a href="https://blog.cloudflare.com/search-for-agents">The Code</a></span></li>
+        <li><b>Taste and correctness.</b> Jane Street says code is cheap, so durable design, review and verification carry the value. <span class="src"><a href="https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/">The Code</a></span></li>
+        <li><b>Keeping data in-house.</b> A Hugging Face guide covers hosting an open model so sensitive analysis avoids hosted-API refusals. <span class="src"><a href="https://huggingface.co/blog/jeffboudier/open-model-cyber-defense">The Code</a></span></li>
+        <li><b>Small local coder.</b> A ternary-compressed 27B model fits in about 6 GB; benchmarks are the vendor&rsquo;s. <span class="src"><a href="https://prismml.com/news/bonsai-2-5-27b">The Neuron</a></span></li>
+        <li><b>Chat-limit changes.</b> The Neuron notes heavy ChatGPT users may hit limits sooner as products share one meter; check OpenAI before relying on it. <span class="src">The Neuron</span></li>
+        <li><b>Gemini API gotcha.</b> The new model reportedly ignores temperature settings, worth knowing when migrating. <span class="src"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">The Code</a></span></li>
+        <li><b>Skill packs.</b> A video compares three popular packs and concludes running all of them is overkill. <span class="src"><a href="https://www.youtube.com/watch?v=sU9MW8Ycq2M">The Code</a></span></li>
+        <li><b>Small teams, agent-first.</b> An Amp interview describes a 21-person company running on one weekly meeting; one company&rsquo;s experience. <span class="src"><a href="https://www.youtube.com/watch?v=Xyb1Bn_L2U4">The Code</a></span></li>
+        <li><b>Human-in-the-loop folder.</b> A Latent Space episode explains a dedicated folder for human review notes. <span class="src"><a href="https://www.youtube.com/watch?v=Qe9d9dWyED0">The Code</a></span></li>
+      </ul>
+    </section>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="mastery">
+  <h2 id="mastery">Mastery track <small>long-form lessons</small></h2>
+  <div class="box">
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=QTgEHpk5rik">Claude Code automations in the cloud</a>: build, trigger, secure, test and monitor code-first automations. Via The Code.</li>
+      <li>Armin Ronacher and Mario Zechner on coding with agents: a 47-minute conversation on where agents fall short and how they verify output. Via AI Hero; the newsletter linked it only through a tracker, so search the title.</li>
+      <li><a href="https://youcanlearneverything.com/c/ai">youcanlearneverything.com</a>: a reading list that sorts popular AI posts into four courses. Quality unchecked. Via The Code.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <strong>Sources.</strong> Written in our own words from issues of
+  <a href="https://www.theneurondaily.com/">The Neuron</a>,
+  <a href="https://codenewsletter.ai/">The Code by Superhuman</a>,
+  <a href="https://ruben.substack.com/">Ruben Hassid</a> and
+  <a href="https://www.aihero.dev/">Matt Pocock&rsquo;s AI Hero</a>. Where a claim could change, we checked it against a public primary source if one could be found; otherwise it is labelled as reported.
+  <ul>
+    <li><a href="https://code.claude.com/docs/en/goal">Claude Code documentation: /goal</a></li>
+    <li><a href="https://claude.com/blog/extending-claude-capabilities-with-skills-mcp-servers">Anthropic: skills and MCP servers</a></li>
+    <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google: Introducing Gemini 4 Neon</a></li>
+    <li><a href="https://chszlab.github.io/AgenticAlgorithmEngineering/">Agentic Algorithm Engineering project page</a></li>
+    <li><a href="https://darioamodei.com/post/we-must-pace-the-frontier">Dario Amodei: We Must Pace the Frontier</a></li>
+    <li><a href="https://ruben.substack.com/p/tldr">Ruben Hassid: tldr</a></li>
+  </ul>
+</footer>
+</div>
+</body>
+</html>
