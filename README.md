@@ -7,6 +7,7 @@ Each week a scheduled job reads the newsletters, keeps what is useful, and produ
 ## Layout
 
 ```
+index.html                     archive page listing every week (served by GitHub Pages)
 prompt.md                      the job prompt (redacted: no personal context, label IDs or sender aliases)
 <year>/
   W<week>-<friday-date>/
@@ -24,6 +25,14 @@ Example: `2026/W49-2026-12-04/` holds the run for Friday, December 4, 2026 (ISO 
 4. Build the public gazette and the podcast transcript, and save them in the week's folder.
 5. Load the transcript into a NotebookLM notebook (needs the NotebookLM connector or the `nlm` CLI signed in).
 6. Label and archive the threads that were read.
+
+## Viewing the gazette
+
+GitHub shows `.html` files as source. Turn on GitHub Pages (Settings, Pages, deploy from `main`, root folder) and open `https://christwellman.github.io/Weekly-Tech-Download/`. Each gazette then renders as a page.
+
+## Design
+
+The gazette and archive share one look: a blue masthead field, a cool white page, condensed grotesque headlines over a text serif, and one highlighter yellow. The pages were checked with the [Impeccable](https://github.com/pbakaus/impeccable) detector (`npx impeccable detect <file>`), which reports no findings.
 
 ## Notes
 

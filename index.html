@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Tech Download</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Same world as the gazette: blue masthead field, cool white page, one highlighter yellow. */
+:root{
+  --paper:#f5f6f8;--ink:#0e1226;--muted:#4b5169;--field:#1630e0;--field-ink:#ffffff;--link:#1630e0;
+  --mark:#ffd84a;--mark-ink:#0e1226;--rule:#c9cedd;
+  --head:"Archivo","Helvetica Neue",Arial,sans-serif;--body:"Source Serif 4",Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#0b0f1f;--ink:#eef0f7;--muted:#a8aec5;--field:#2a3df0;--link:#9aa8ff;--rule:#2b3354;color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#0b0f1f;--ink:#eef0f7;--muted:#a8aec5;--field:#2a3df0;--link:#9aa8ff;--rule:#2b3354;color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55}
+::selection{background:var(--mark);color:var(--mark-ink)}
+a{color:var(--link);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{background:var(--mark);color:var(--mark-ink);text-decoration-color:transparent}
+a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.mast{background:var(--field);color:var(--field-ink)}
+.mast-in,.wrap{max-width:1100px;margin:0 auto;padding-left:40px;padding-right:40px}
+.mast-in{padding-top:24px;padding-bottom:30px}
+.mast p{margin:0;font-family:var(--head);font-weight:600;font-size:.9rem}
+.mast h1{font-family:var(--head);font-stretch:62%;font-weight:900;font-size:clamp(3rem,10vw,7.5rem);line-height:.92;letter-spacing:-.025em;margin:10px 0 0;text-transform:uppercase}
+.mast h1 span{display:inline-block;background:var(--mark);color:var(--mark-ink);padding:0 .12em}
+.wrap{padding-top:36px;padding-bottom:64px}
+.intro{max-width:62ch;margin:0 0 40px;font-size:1.1rem}
+h2{font-family:var(--head);font-stretch:75%;font-weight:900;font-size:2.4rem;line-height:1;text-transform:uppercase;margin:0 0 8px;padding-bottom:10px;border-bottom:4px solid var(--ink)}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:9rem 1fr auto;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.wk{font-family:var(--head);font-weight:700;font-size:1rem;color:var(--muted)}
+.ti{font-family:var(--head);font-weight:800;font-size:1.35rem;line-height:1.2}
+.ti a{color:var(--ink)}
+.ex{font-family:var(--head);font-weight:600;font-size:.9rem}
+@media (max-width:720px){html{font-size:17px}.mast-in,.wrap{padding-left:16px;padding-right:16px}li{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="mast-in">
+  <p>Weekly digest archive</p>
+  <h1>Weekly Tech <span>Download</span></h1>
+</div></header>
+<main class="wrap">
+  <p class="intro">Highlights sifted from a selection of AI and tech newsletters. Each Friday issue is a newspaper-style gazette for the AI Tech Council, with a plain-prose transcript for audio.</p>
+  <section aria-labelledby="y2026">
+    <h2 id="y2026">2026</h2>
+    <ul>
+      <li>
+        <span class="wk">Week 49 &middot; Dec 4</span>
+        <span class="ti"><a href="2026/W49-2026-12-04/gazette.html">The AI Tech Council Gazette</a></span>
+        <span class="ex"><a href="2026/W49-2026-12-04/podcast-transcript.txt">Podcast transcript</a></span>
+      </li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
